@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canelo vs Crawford Scorecard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff; color: #111; }
+    header { text-align: center; padding: 15px; border-bottom: 2px solid #000; }
+    header h1 { margin: 5px 0; font-size: 20px; text-transform: uppercase; }
+    header p { margin: 2px 0; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #000; text-align: center; padding: 8px; font-size: 16px; }
+    th { background: #eee; }
+    td.score { cursor: pointer; background: #fff; user-select: none; }
+    tfoot td { font-weight: bold; font-size: 18px; }
+    .judge { margin: 20px; text-align: center; }
+    input { font-size: 16px; padding: 5px; width: 80%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Canelo Álvarez vs Terence Crawford</h1>
+    <p>Undisputed Super Middleweight Championship</p>
+    <p>September 13, 2025 – Allegiant Stadium, Las Vegas</p>
+  </header>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Round</th>
+        <th>Canelo Álvarez</th>
+        <th>Deduction</th>
+        <th>Terence Crawford</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 12 rounds -->
+      <tr><td>1</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>2</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>3</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>4</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>5</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>6</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>7</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>8</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>9</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>10</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>11</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+      <tr><td>12</td><td class="score" data-fighter="canelo">-</td><td class="score" data-fighter="deduction">-</td><td class="score" data-fighter="crawford">-</td></tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Total</td>
+        <td id="total-canelo">0</td>
+        <td>-</td>
+        <td id="total-crawford">0</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="judge">
+    Judge Name: <input type="text" placeholder="Enter your name">
+  </div>
+
+  <script>
+    const scoreOptions = [10,9,8,7,6,'-'];
+    document.querySelectorAll('td.score').forEach(cell=>{
+      cell.addEventListener('click', ()=>{
+        let val = cell.textContent.trim();
+        let i = scoreOptions.indexOf(val);
+        cell.textContent = scoreOptions[(i+1)%scoreOptions.length];
+        updateTotals();
+      });
+    });
+    function updateTotals(){
+      let totalC = 0; let totalCr = 0;
+      document.querySelectorAll('td[data-fighter="canelo"]').forEach(c=>{
+        let v=parseInt(c.textContent); if(!isNaN(v)) totalC+=v;
+      });
+      document.querySelectorAll('td[data-fighter="crawford"]').forEach(c=>{
+        let v=parseInt(c.textContent); if(!isNaN(v)) totalCr+=v;
+      });
+      document.getElementById('total-canelo').textContent=totalC;
+      document.getElementById('total-crawford').textContent=totalCr;
+    }
+  </script>
+</body>
+</html>
